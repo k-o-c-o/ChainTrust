@@ -1,8 +1,10 @@
 import streamlit as st
+import json
 
 from evidence import verify_evidence
 from trustscore import calculate_trust_score
-
+from audit_chain import append_record, verify_chain, load_records
+from predict import predict_verdict
 
 # --------------------------------------------------
 # Page Configuration
@@ -302,11 +304,93 @@ if st.button("🔍 Run Forensic Analysis", type="primary"):
 
             st.subheader("⛓️ Audit Chain")
 
+<<<<<<< HEAD
             st.info(
                 "Audit-chain details will be displayed here "
                 "after integration with Person 2's audit_chain.py."
             )
 
+=======
+            # Step 1: Create the forensic verdict record
+            verdict = {
+                "evidence_id": evidence_result["file_path"],
+                "evidence_hash": evidence_result["evidence_hash"],
+                "classification": classification,
+                "confidence": confidence,
+                "integrity_status": evidence_result["integrity_status"],
+                "anomaly_findings": (
+                    ["Anomaly detected"]
+                    if anomaly_detected else []
+                ),
+                "trust_score": trust_result["trust_score"]
+            }
+
+            # Step 2: Append the verdict to the audit chain
+            record = append_record(
+                verdict,
+                path="audit_log.json"
+            )
+
+            st.success("Forensic verdict recorded in the audit chain.")
+
+            # Step 3: Display the audit record
+            st.write("**Record Timestamp**")
+            st.code(record["timestamp"])
+
+            st.write("**Previous Record Hash**")
+            st.code(record["previous_hash"])
+
+            st.write("**Current Record Hash**")
+            st.code(record["record_hash"])
+
+            # Step 4: Verify the audit chain
+            chain_result = verify_chain(
+                path="audit_log.json"
+            )
+
+            st.write("**Audit Chain Verification**")
+
+            chain_col1, chain_col2 = st.columns(2)
+
+            with chain_col1:
+                st.metric(
+                    "Records Checked",
+                    chain_result["records_checked"]
+                )
+
+            with chain_col2:
+                st.metric(
+                    "Chain Status",
+                    "VALID" if chain_result["valid"] else "INVALID"
+                )
+
+            if chain_result["valid"]:
+                st.success(
+                    "The audit chain passed integrity verification."
+                )
+            else:
+                st.error(
+                    "Audit chain verification failed."
+                )
+
+                for error in chain_result["errors"]:
+                    st.error(error)
+
+            # Step 5: Display audit history
+            with st.expander("View Audit History"):
+                records = load_records("audit_log.json")
+
+                if records:
+                    st.dataframe(
+                        records,
+                        use_container_width=True,
+                        hide_index=True
+                    )
+                else:
+                    st.info("No audit records found.")
+
+
+>>>>>>> a066ca1 (Integrate audit chain with dashboard)
 
             # --------------------------------------------------
             # Overall Status
