@@ -1,5 +1,6 @@
 from evidence import verify_evidence
 from trustscore import calculate_trust_score
+from audit_chain import append_record, verify_chain
 
 
 def main():
@@ -59,6 +60,40 @@ def main():
     print(f"Trust Score      : {trust_result['trust_score']}")
     print(f"Assessment       : {trust_result['assessment']}")
     print(f"Justification    : {trust_result['justification']}")
+
+        # Step 4: Create the verification record
+    verdict = {
+        "evidence_id": evidence_result["file_path"],
+        "evidence_hash": evidence_result["evidence_hash"],
+        "classification": classification,
+        "confidence": confidence,
+        "integrity_status": evidence_result["integrity_status"],
+        "anomaly_findings": (
+            ["Anomaly reported by operator"]
+            if anomaly_detected else []
+        ),
+        "trust_score": trust_result["trust_score"]
+    }
+
+    # Step 5: Append the verdict to the audit chain
+    record = append_record(verdict, path="audit_log.json")
+
+    print("\nAudit Record")
+    print("------------")
+    print(f"Timestamp     : {record['timestamp']}")
+    print(f"Previous Hash : {record['previous_hash']}")
+    print(f"Record Hash   : {record['record_hash']}")
+
+    # Step 6: Verify the audit chain
+    chain_result = verify_chain(path="audit_log.json")
+
+    print("\nAudit Chain Verification")
+    print("------------------------")
+    print(f"Valid          : {chain_result['valid']}")
+    print(f"Records Checked: {chain_result['records_checked']}")
+
+    for error in chain_result["errors"]:
+        print(f"Error: {error}")
 
 
 if __name__ == "__main__":
