@@ -8,7 +8,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, confusion_matrix
 
 def main():
-    df = pd.read_csv("CIC-MalMem-2022.csv")
+    df = pd.read_parquet("Obfuscated-MalMem2022.parquet")
 
     df['CoarseLabel'] = df['Category'].apply(
         lambda x: 'Benign' if x == 'Benign' else x.split('-')[0]
