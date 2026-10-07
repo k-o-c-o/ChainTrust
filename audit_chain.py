@@ -2,6 +2,8 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+import os
+import pytest
 
 GENESIS_HASH = "0" * 64
 
@@ -16,6 +18,7 @@ def canonical_json(data):
     )
 
 
+
 def calculate_record_hash(record):
     payload = {
         key: value
@@ -24,7 +27,6 @@ def calculate_record_hash(record):
     }
     serialized = canonical_json(payload).encode("utf-8")
     return hashlib.sha256(serialized).hexdigest()
-
 
 def load_records(path="audit_log.json"):
     audit_path = Path(path)
@@ -117,3 +119,7 @@ def verify_chain(path="audit_log.json"):
         "records_checked": len(records),
         "errors": errors
     }
+    
+
+
+

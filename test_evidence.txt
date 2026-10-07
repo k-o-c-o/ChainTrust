@@ -1,1 +1,8 @@
-ChainTrust evidence integrity test Modified. 
+Memory dump capture log
+Case ID: CASE-2026-0042
+Acquisition timestamp: 2026-10-07T14:32:00Z
+Source: Workstation WKS-114, Windows 10 Enterprise
+Tool: Volatility 3 / WinPmem
+Dump size: 8,589,934,592 bytes
+Operator: J. Alvarez, Digital Forensics Unit
+Notes: Full physical memory acquisition, chain of custody initiated.
