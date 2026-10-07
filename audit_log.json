@@ -41,40 +41,16 @@
   },
   {
     "evidence_id": "test_evidence.txt",
-    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
-    "classification": "Benign",
-    "confidence": 0.6633333333333333,
-    "integrity_status": "FAIL",
-    "anomaly_findings": [],
-    "trust_score": 0.0,
-    "timestamp": "2026-10-07T10:14:14.215597+00:00",
-    "previous_hash": "861db757d22174de0318f367410304fe7ba6a00558f5fe0cad016b57933ab58f",
-    "record_hash": "adabd35eced76ed3270120e7b7ba477433fa9f92d411268848735837a81615f9"
-  },
-  {
-    "evidence_id": "test_evidence.txt",
-    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
-    "classification": "Benign",
-    "confidence": 0.6633333333333333,
+    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
+    "classification": "Trojan",
+    "confidence": 0.58,
     "integrity_status": "PASS",
-    "anomaly_findings": [],
-    "trust_score": 86.53,
-    "timestamp": "2026-10-07T10:15:15.176655+00:00",
-    "previous_hash": "adabd35eced76ed3270120e7b7ba477433fa9f92d411268848735837a81615f9",
-    "record_hash": "75d748dd8870cb4bc92244507d03d43b9a3ff07f4c5ca51f016c8e0a4407eb53"
-  },
-  {
-    "evidence_id": "test_evidence.txt",
-    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
-    "classification": "Ransomware",
-    "confidence": 0.5933333333333334,
-    "integrity_status": "FAIL",
     "anomaly_findings": [
       "Low model confidence — verdict may be unreliable"
     ],
-    "trust_score": 0.0,
-    "timestamp": "2026-10-07T15:38:17.225427+00:00",
-    "previous_hash": "75d748dd8870cb4bc92244507d03d43b9a3ff07f4c5ca51f016c8e0a4407eb53",
-    "record_hash": "e625096a86e3b1e1073c2cd155a00c69b52d6c5a0ec10dbc22926185ba44efa9"
+    "trust_score": 63.2,
+    "timestamp": "2026-10-07T09:39:20.868315+00:00",
+    "previous_hash": "861db757d22174de0318f367410304fe7ba6a00558f5fe0cad016b57933ab58f",
+    "record_hash": "102e47de50fa828f920192584c82fccaf1b796b68990e7c1656769ffd1d391f0"
   }
 ]
