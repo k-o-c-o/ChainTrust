@@ -38,5 +38,29 @@
     "timestamp": "2026-10-07T08:32:51.108754+00:00",
     "previous_hash": "437164faaba2eed5e25315e190f4c9368cb6f793a0cfe25b51b7ba4ca281625e",
     "record_hash": "861db757d22174de0318f367410304fe7ba6a00558f5fe0cad016b57933ab58f"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
+    "classification": "Benign",
+    "confidence": 0.6633333333333333,
+    "integrity_status": "FAIL",
+    "anomaly_findings": [],
+    "trust_score": 0.0,
+    "timestamp": "2026-10-07T10:14:14.215597+00:00",
+    "previous_hash": "861db757d22174de0318f367410304fe7ba6a00558f5fe0cad016b57933ab58f",
+    "record_hash": "adabd35eced76ed3270120e7b7ba477433fa9f92d411268848735837a81615f9"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
+    "classification": "Benign",
+    "confidence": 0.6633333333333333,
+    "integrity_status": "PASS",
+    "anomaly_findings": [],
+    "trust_score": 86.53,
+    "timestamp": "2026-10-07T10:15:15.176655+00:00",
+    "previous_hash": "adabd35eced76ed3270120e7b7ba477433fa9f92d411268848735837a81615f9",
+    "record_hash": "75d748dd8870cb4bc92244507d03d43b9a3ff07f4c5ca51f016c8e0a4407eb53"
   }
 ]
