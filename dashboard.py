@@ -6,7 +6,6 @@ from trustscore import calculate_trust_score
 from audit_chain import append_record, verify_chain, load_records
 from predict import predict_verdict
 
-
 # --------------------------------------------------
 # Page Configuration
 # --------------------------------------------------
@@ -229,6 +228,8 @@ if st.button("🔍 Run Forensic Analysis", type="primary"):
 
             st.subheader("⛓️ Audit Chain")
 
+
+            # Create the forensic verdict record
             verdict = {
                 "evidence_id": evidence_result["file_path"],
                 "evidence_hash": evidence_result["evidence_hash"],
@@ -239,7 +240,11 @@ if st.button("🔍 Run Forensic Analysis", type="primary"):
                 "trust_score": trust_result["trust_score"]
             }
 
-            record = append_record(verdict, path="audit_log.json")
+            # Add the verdict to the audit chain
+            record = append_record(
+                verdict,
+                path="audit_log.json"
+            )
 
             st.success("Forensic verdict recorded in the audit chain.")
 
@@ -252,32 +257,50 @@ if st.button("🔍 Run Forensic Analysis", type="primary"):
             st.write("**Current Record Hash**")
             st.code(record["record_hash"])
 
-            chain_result = verify_chain(path="audit_log.json")
+            # Verify the complete audit chain
+            chain_result = verify_chain(
+                path="audit_log.json"
+            )
 
             st.write("**Audit Chain Verification**")
 
             chain_col1, chain_col2 = st.columns(2)
 
             with chain_col1:
-                st.metric("Records Checked", chain_result["records_checked"])
+                st.metric(
+                    "Records Checked",
+                    chain_result["records_checked"]
+                )
 
             with chain_col2:
-                st.metric("Chain Status", "VALID" if chain_result["valid"] else "INVALID")
+                st.metric(
+                    "Chain Status",
+                    "VALID" if chain_result["valid"] else "INVALID"
+                )
 
             if chain_result["valid"]:
-                st.success("The audit chain passed integrity verification.")
+                st.success(
+                    "The audit chain passed integrity verification."
+                )
             else:
-                st.error("Audit chain verification failed.")
+                st.error(
+                    "Audit chain verification failed."
+                )
+
                 for error in chain_result["errors"]:
                     st.error(error)
 
             with st.expander("View Audit History"):
                 records = load_records("audit_log.json")
+
                 if records:
-                    st.dataframe(records, use_container_width=True, hide_index=True)
+                    st.dataframe(
+                        records,
+                        use_container_width=True,
+                        hide_index=True
+                    )
                 else:
                     st.info("No audit records found.")
-
             # --------------------------------------------------
             # Overall Status
             # --------------------------------------------------
