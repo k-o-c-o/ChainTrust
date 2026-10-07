@@ -62,5 +62,19 @@
     "timestamp": "2026-10-07T10:15:15.176655+00:00",
     "previous_hash": "adabd35eced76ed3270120e7b7ba477433fa9f92d411268848735837a81615f9",
     "record_hash": "75d748dd8870cb4bc92244507d03d43b9a3ff07f4c5ca51f016c8e0a4407eb53"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
+    "classification": "Ransomware",
+    "confidence": 0.5933333333333334,
+    "integrity_status": "FAIL",
+    "anomaly_findings": [
+      "Low model confidence — verdict may be unreliable"
+    ],
+    "trust_score": 0.0,
+    "timestamp": "2026-10-07T15:38:17.225427+00:00",
+    "previous_hash": "75d748dd8870cb4bc92244507d03d43b9a3ff07f4c5ca51f016c8e0a4407eb53",
+    "record_hash": "e625096a86e3b1e1073c2cd155a00c69b52d6c5a0ec10dbc22926185ba44efa9"
   }
 ]
