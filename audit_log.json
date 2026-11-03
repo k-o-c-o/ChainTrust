@@ -2,28 +2,43 @@
   {
     "evidence_id": "test_evidence.txt",
     "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
-    "classification": "Trojan",
-    "confidence": 0.58,
-    "integrity_status": "PASS",
-    "anomaly_findings": [
-      "Low model confidence — verdict may be unreliable"
-    ],
-    "trust_score": 96.7,
-    "timestamp": "2026-10-07T03:52:47.102964+00:00",
-    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-    "record_hash": "2fe4984f2d620c9b0afae4e1688c950b52adf520a6056e35cac5c54e33e4b237"
-  },
-  {
-    "evidence_id": "test_evidence.txt",
-    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
     "classification": "Benign",
     "confidence": 0.6633333333333333,
     "integrity_status": "PASS",
     "anomaly_findings": [],
     "trust_score": 86.53,
-    "timestamp": "2026-10-07T04:44:34.453858+00:00",
-    "previous_hash": "2fe4984f2d620c9b0afae4e1688c950b52adf520a6056e35cac5c54e33e4b237",
-    "record_hash": "437164faaba2eed5e25315e190f4c9368cb6f793a0cfe25b51b7ba4ca281625e"
+    "timestamp": "2026-11-03T10:46:02.450709+00:00",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "record_hash": "8c1cc55a2b6bda991f8f5834ead9f04535c9b139706e30a7dc7be6c8db7d1772",
+    "signature": "1a08a1a93b3080f1427192ee0d002e3eb4916b7660e9373847498c4e2d593b0e095abfd4f77cc3752ac60a11faa98a5ae179060492708a5ca5d440598ceb1d03"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
+    "classification": "Spyware",
+    "confidence": 0.8933333333333333,
+    "integrity_status": "PASS",
+    "anomaly_findings": [],
+    "trust_score": 95.73,
+    "timestamp": "2026-11-03T10:46:29.599957+00:00",
+    "previous_hash": "8c1cc55a2b6bda991f8f5834ead9f04535c9b139706e30a7dc7be6c8db7d1772",
+    "record_hash": "7f82371da2f5b7f94ef408e3c55817e9e121f9d06976726f93fb8dbd682dc919",
+    "signature": "057b5b1b93c7bb4de82414f4d3648164caa6078c6940150eef826cd733fbff8d9e98c54f1f1b10bc89c8d3efbb803ed51d766c19f4ecb3b3e9f69c7a64a99105"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
+    "classification": "Ransomware",
+    "confidence": 0.5933333333333334,
+    "integrity_status": "PASS",
+    "anomaly_findings": [
+      "Low model confidence — verdict may be unreliable"
+    ],
+    "trust_score": 63.73,
+    "timestamp": "2026-11-03T10:46:41.657203+00:00",
+    "previous_hash": "7f82371da2f5b7f94ef408e3c55817e9e121f9d06976726f93fb8dbd682dc919",
+    "record_hash": "1bffd911ceaaef2997d7ef23e2ec97f49a79287683048e0fe383642d72790c2e",
+    "signature": "005e5303db0fe69a6e7afaa86097aa6a0ee06589d4d7aa20e6fdd8dfae9ec29958502f6092b383233acb620c098f5aa8a2908c22c7e65a82782f36b7c0176701"
   },
   {
     "evidence_id": "test_evidence.txt",
@@ -35,22 +50,37 @@
       "Low model confidence — verdict may be unreliable"
     ],
     "trust_score": 63.2,
-    "timestamp": "2026-10-07T08:32:51.108754+00:00",
-    "previous_hash": "437164faaba2eed5e25315e190f4c9368cb6f793a0cfe25b51b7ba4ca281625e",
-    "record_hash": "861db757d22174de0318f367410304fe7ba6a00558f5fe0cad016b57933ab58f"
+    "timestamp": "2026-11-03T10:46:56.213150+00:00",
+    "previous_hash": "1bffd911ceaaef2997d7ef23e2ec97f49a79287683048e0fe383642d72790c2e",
+    "record_hash": "1d7eed7255ea54c826587028f57e4f39117aa4e5db1c8862befa78413639bf54",
+    "signature": "692ae8010895b26b4c61ee8c5102ab2b54682edfedb507287c32732d223642f1fc13a182e013c9f18a6d722a545831d563578f60ac28b22d5fad2b82e6b56401"
   },
   {
     "evidence_id": "test_evidence.txt",
     "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
-    "classification": "Trojan",
-    "confidence": 0.58,
+    "classification": "Benign",
+    "confidence": 0.7533333333333333,
     "integrity_status": "PASS",
     "anomaly_findings": [
-      "Low model confidence — verdict may be unreliable"
+      "Isolation Forest: input lies outside the training distribution"
     ],
-    "trust_score": 63.2,
-    "timestamp": "2026-10-07T09:39:20.868315+00:00",
-    "previous_hash": "861db757d22174de0318f367410304fe7ba6a00558f5fe0cad016b57933ab58f",
-    "record_hash": "102e47de50fa828f920192584c82fccaf1b796b68990e7c1656769ffd1d391f0"
+    "trust_score": 70.13,
+    "timestamp": "2026-11-03T11:04:39.463688+00:00",
+    "previous_hash": "1d7eed7255ea54c826587028f57e4f39117aa4e5db1c8862befa78413639bf54",
+    "record_hash": "fdf48b18fa43b74300373e1ee7491fc4254b01ccd36abba1c43646acb43b32eb",
+    "signature": "b0c3089a79f9337cc90ed7fab8096745a96874b3d7e984ff696e1fb0801be59f3061a94d6c5f569f067804c7adfe1cf96e0a182c02ccba7b8c8f3bf57a38430a"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
+    "classification": "Spyware",
+    "confidence": 0.8933333333333333,
+    "integrity_status": "PASS",
+    "anomaly_findings": [],
+    "trust_score": 95.73,
+    "timestamp": "2026-11-03T11:13:18.994955+00:00",
+    "previous_hash": "fdf48b18fa43b74300373e1ee7491fc4254b01ccd36abba1c43646acb43b32eb",
+    "record_hash": "4989f64e3028e168a34c6479d905c3e39d8f93fb581f1bdc86dbae977cb85d93",
+    "signature": "9f092091cc28eb43f787fca7d997af95a4ce012bf7dbe6b58f607fb3b621154d0a57d07bcc7a549465ff5bb7c77ae2aed10e68f2026bc62faec5d95d8d6efd07"
   }
 ]
