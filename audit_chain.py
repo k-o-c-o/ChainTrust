@@ -1,37 +1,70 @@
-#stores the verdict, links records and verifies chain
-
 import hashlib
-#contains functions for SHA-256
 import json
-#converts python to json and vice-versa
 from datetime import datetime, timezone
 from pathlib import Path
+import os
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives import serialization
+from cryptography.exceptions import InvalidSignature
 
-#to store the previous hash of first record in audit chain
 GENESIS_HASH = "0" * 64
 
+KEY_DIR = Path("keys")
+PRIVATE_KEY_PATH = KEY_DIR / "signing_private.pem"
+PUBLIC_KEY_PATH = KEY_DIR / "signing_public.pem"
 
-#to consistently map data to json
+
+def generate_signing_keys():
+    """One-time setup: create an Ed25519 keypair."""
+    if PRIVATE_KEY_PATH.exists():
+        raise FileExistsError("Signing keys already exist; refusing to overwrite.")
+
+    KEY_DIR.mkdir(exist_ok=True)
+    private_key = Ed25519PrivateKey.generate()
+
+    PRIVATE_KEY_PATH.write_bytes(
+        private_key.private_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PrivateFormat.PKCS8,
+            encryption_algorithm=serialization.NoEncryption(),
+        )
+    )
+    PRIVATE_KEY_PATH.chmod(0o600)
+
+    PUBLIC_KEY_PATH.write_bytes(
+        private_key.public_key().public_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PublicFormat.SubjectPublicKeyInfo,
+        )
+    )
+
+
+def sign_hash(record_hash, private_key_path=PRIVATE_KEY_PATH):
+    private_key = serialization.load_pem_private_key(
+        Path(private_key_path).read_bytes(), password=None
+    )
+    return private_key.sign(record_hash.encode("utf-8")).hex()
+
 def canonical_json(data):
     return json.dumps(
         data,
-        sort_keys=True, #sort in ascending
+        sort_keys=True,
         separators=(",", ":"),
-        ensure_ascii=False, # preserve ascii
+        ensure_ascii=False,
         allow_nan=False
     )
 
-#calculates record hash
+
+
 def calculate_record_hash(record):
     payload = {
         key: value
         for key, value in record.items()
-        if key != "record_hash"   # removes record hash to avoid circular dependency
+        if key not in ("record_hash", "signature")
     }
     serialized = canonical_json(payload).encode("utf-8")
-    return hashlib.sha256(serialized).hexdigest() # SHA-256 digest 
+    return hashlib.sha256(serialized).hexdigest()
 
-#loads entire audit chain and validates if it is a list of dictionaries
 def load_records(path="audit_log.json"):
     audit_path = Path(path)
 
@@ -47,7 +80,6 @@ def load_records(path="audit_log.json"):
     return records
 
 
-#writes to audit_log.json
 def save_records(records, path="audit_log.json"):
     audit_path = Path(path)
     audit_path.parent.mkdir(parents=True, exist_ok=True)
@@ -55,29 +87,32 @@ def save_records(records, path="audit_log.json"):
     with audit_path.open("w", encoding="utf-8") as file:
         json.dump(records, file, indent=2, ensure_ascii=False)
 
-#appending record to audit_chain
+
 def append_record(verdict, path="audit_log.json"):
-    records = load_records(path)# loads all records
+    if not PRIVATE_KEY_PATH.exists():
+        raise FileNotFoundError("Signing private key is required for new records")
+    records = load_records(path)
 
-    record = dict(verdict) # copy verdict as a dictionary
-    record.pop("previous_hash", None) #removes previous data if present
-    record.pop("record_hash", None) 
+    record = dict(verdict)
+    record.pop("previous_hash", None)
+    record.pop("record_hash", None)
 
-    record["timestamp"] = datetime.now(timezone.utc).isoformat() # calculate timestamp for when verdict was added to chain
+    record["timestamp"] = datetime.now(timezone.utc).isoformat()
 
     previous_hash = (
-        records[-1]["record_hash"] if records else GENESIS_HASH   #get previous hash 
+        records[-1]["record_hash"] if records else GENESIS_HASH
     )
-    record["previous_hash"] = previous_hash   # store previous_hash in field
-    record["record_hash"] = calculate_record_hash(record)   # calculates record_hash
+    record["previous_hash"] = previous_hash
+    record["record_hash"] = calculate_record_hash(record)
 
-    records.append(record) #appends record
+    record["signature"] = sign_hash(record["record_hash"])
+
+    records.append(record)
     save_records(records, path)
 
     return record
 
 
-#verifies audit_chain
 def verify_chain(path="audit_log.json"):
     records = load_records(path)
     errors = []
@@ -86,28 +121,25 @@ def verify_chain(path="audit_log.json"):
     for index, record in enumerate(records):
         record_number = index + 1
 
-        #checks if each record is a dictionary
         if not isinstance(record, dict):
             errors.append(
                 f"Record {record_number}: invalid record format."
             )
             break
 
-        #previous hash mismatch indicating potential tampering
         if record.get("previous_hash") != expected_previous_hash:
             errors.append(
                 f"Record {record_number}: previous hash mismatch."
             )
 
-        #gets stored hash and checks if it is a string and if it exists.
         stored_hash = record.get("record_hash")
+
         if not isinstance(stored_hash, str):
             errors.append(
                 f"Record {record_number}: missing record hash."
             )
             break
 
-        #recalculate record hash
         try:
             calculated_hash = calculate_record_hash(record)
         except (TypeError, ValueError):
@@ -127,4 +159,116 @@ def verify_chain(path="audit_log.json"):
         "valid": len(errors) == 0,
         "records_checked": len(records),
         "errors": errors
+    }
+
+def anchor_chain_head(path="audit_log.json", anchor_path="chain_anchors.log"):
+    """Append the current chain head to an external anchor file."""
+    records = load_records(path)
+    if not records:
+        return None
+
+    anchor = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "record_count": len(records),
+        "head_hash": records[-1]["record_hash"],
+    }
+
+    with open(anchor_path, "a", encoding="utf-8") as f:
+        f.write(canonical_json(anchor) + "\n")
+
+    return anchor
+
+
+def load_anchors(anchor_path="chain_anchors.log"):
+    anchor_file = Path(anchor_path)
+    if not anchor_file.exists():
+        return []
+
+    anchors = []
+    with anchor_file.open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                anchors.append(json.loads(line))
+    return anchors
+
+
+def verify_against_anchors(path="audit_log.json", anchor_path="chain_anchors.log"):
+    """Check that the current log still agrees with every anchored head."""
+    records = load_records(path)
+    errors = []
+
+    try:
+        anchors = load_anchors(anchor_path)
+    except (json.JSONDecodeError, KeyError):
+        return {
+            "valid": False,
+            "anchors_checked": 0,
+            "errors": ["Anchor file is corrupted or unreadable."],
+        }
+
+    if not anchors:
+        return {
+            "valid": False,
+            "anchors_checked": 0,
+            "errors": ["No anchors recorded; nothing to verify against."],
+        }
+
+    for i, anchor in enumerate(anchors, start=1):
+        count = anchor["record_count"]
+
+        if len(records) < count:
+            errors.append(
+                f"Anchor {i}: log has {len(records)} records but "
+                f"{count} were anchored (truncation or deletion)."
+            )
+            continue
+
+        if records[count - 1].get("record_hash") != anchor["head_hash"]:
+            errors.append(
+                f"Anchor {i}: record {count} does not match the anchored "
+                f"head hash (chain was rewritten)."
+            )
+
+    return {
+        "valid": len(errors) == 0,
+        "anchors_checked": len(anchors),
+        "errors": errors,
+    }
+
+def verify_signatures(path="audit_log.json", public_key_path=PUBLIC_KEY_PATH):
+    records = load_records(path)
+    errors = []
+
+    try:
+        public_key = serialization.load_pem_public_key(
+            Path(public_key_path).read_bytes()
+        )
+    except (FileNotFoundError, ValueError):
+        return {
+            "valid": False,
+            "records_checked": 0,
+            "errors": ["Public key missing or unreadable."],
+        }
+
+    for index, record in enumerate(records):
+        n = index + 1
+
+        if not isinstance(record, dict) or not isinstance(record.get("signature"), str):
+            errors.append(f"Record {n}: missing signature.")
+            continue
+
+        try:
+            recalculated = calculate_record_hash(record)
+            public_key.verify(
+                bytes.fromhex(record["signature"]),
+                recalculated.encode("utf-8"),
+            )
+        except (InvalidSignature, ValueError, TypeError):
+            errors.append(f"Record {n}: invalid signature.")
+
+    return {
+        "valid": len(errors) == 0,
+        "records_checked": len(records),
+        "errors": errors,
     }
