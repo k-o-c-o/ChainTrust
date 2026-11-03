@@ -2,4 +2,10 @@ __pycache__/
 *.pyc
 .venv/
 venv/
-.envkeys/signing_private.pem
+.env
+.envkeys/
+keys/
+secure_cases/
+audit_log.json
+chain_anchors.log
+restored_cases*/

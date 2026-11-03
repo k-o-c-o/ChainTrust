@@ -1,6 +1,8 @@
-from evidence import verify_evidence
+from pathlib import Path
+from evidence import verify_evidence_bytes
 from trustscore import calculate_trust_score
-from audit_chain import append_record, verify_chain
+from audit_chain import verify_chain
+from case_store import record_case
 
 
 def main():
@@ -20,10 +22,9 @@ def main():
         reference_hash = None
 
     # Step 2: Evidence integrity verification
-    evidence_result = verify_evidence(
-        file_path,
-        reference_hash
-    )
+    evidence_bytes = Path(file_path).read_bytes()
+    evidence_result = verify_evidence_bytes(evidence_bytes, Path(file_path).name,
+                                             reference_hash)
 
     print("\nEvidence Verification")
     print("---------------------")
@@ -76,13 +77,15 @@ def main():
     }
 
     # Step 5: Append the verdict to the audit chain
-    record = append_record(verdict, path="audit_log.json")
+    record = record_case(verdict, evidence_bytes, b"{}", Path(file_path).name)
 
     print("\nAudit Record")
     print("------------")
     print(f"Timestamp     : {record['timestamp']}")
     print(f"Previous Hash : {record['previous_hash']}")
     print(f"Record Hash   : {record['record_hash']}")
+    print(f"Case ID       : {record['case_id']}")
+    print("Encrypted evidence stored; this CLI has no ML feature vector.")
 
     # Step 6: Verify the audit chain
     chain_result = verify_chain(path="audit_log.json")

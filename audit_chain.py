@@ -3,7 +3,6 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 import os
-import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives import serialization
 from cryptography.exceptions import InvalidSignature
@@ -90,6 +89,8 @@ def save_records(records, path="audit_log.json"):
 
 
 def append_record(verdict, path="audit_log.json"):
+    if not PRIVATE_KEY_PATH.exists():
+        raise FileNotFoundError("Signing private key is required for new records")
     records = load_records(path)
 
     record = dict(verdict)
@@ -104,8 +105,7 @@ def append_record(verdict, path="audit_log.json"):
     record["previous_hash"] = previous_hash
     record["record_hash"] = calculate_record_hash(record)
 
-    if PRIVATE_KEY_PATH.exists():
-        record["signature"] = sign_hash(record["record_hash"])
+record["signature"] = sign_hash(record["record_hash"])
 
     records.append(record)
     save_records(records, path)
