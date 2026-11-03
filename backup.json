@@ -1,0 +1,54 @@
+[
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
+    "classification": "Ransomware",
+    "confidence": 0.5933333333333334,
+    "integrity_status": "PASS",
+    "anomaly_findings": [
+      "Low model confidence — verdict may be unreliable"
+    ],
+    "trust_score": 63.73,
+    "timestamp": "2026-11-03T10:33:46.366234+00:00",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "record_hash": "527fa1fe2cd7694de09675b5c56acd51650e970beca585bf03f2a5d98d9cb23a"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
+    "classification": "Trojan",
+    "confidence": 0.58,
+    "integrity_status": "PASS",
+    "anomaly_findings": [
+      "Low model confidence — verdict may be unreliable"
+    ],
+    "trust_score": 63.2,
+    "timestamp": "2026-11-03T10:36:30.393853+00:00",
+    "previous_hash": "527fa1fe2cd7694de09675b5c56acd51650e970beca585bf03f2a5d98d9cb23a",
+    "record_hash": "f538eae3d417396b33b9cb229c752b3fddec7aec0b1b889ded8c3c0a8ed58a6d"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
+    "classification": "Spyware",
+    "confidence": 0.8933333333333333,
+    "integrity_status": "PASS",
+    "anomaly_findings": [],
+    "trust_score": 95.73,
+    "timestamp": "2026-11-03T10:36:54.088822+00:00",
+    "previous_hash": "f538eae3d417396b33b9cb229c752b3fddec7aec0b1b889ded8c3c0a8ed58a6d",
+    "record_hash": "309870fc20c54cc1543da95fa842c0a2d3aeafed5f5c0e62060236fc6aed10a5"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
+    "classification": "Benign",
+    "confidence": 0.6633333333333333,
+    "integrity_status": "PASS",
+    "anomaly_findings": [],
+    "trust_score": 86.53,
+    "timestamp": "2026-11-03T10:37:21.098342+00:00",
+    "previous_hash": "309870fc20c54cc1543da95fa842c0a2d3aeafed5f5c0e62060236fc6aed10a5",
+    "record_hash": "781b255021e74be7b36ef6933f784f705ab290b2a62d5a8cbd6e62720bb6108e"
+  }
+]

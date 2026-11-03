@@ -105,7 +105,7 @@ def append_record(verdict, path="audit_log.json"):
     record["previous_hash"] = previous_hash
     record["record_hash"] = calculate_record_hash(record)
 
-    record["signature"] = sign_hash(record["record_hash"])
+record["signature"] = sign_hash(record["record_hash"])
 
     records.append(record)
     save_records(records, path)
@@ -272,3 +272,4 @@ def verify_signatures(path="audit_log.json", public_key_path=PUBLIC_KEY_PATH):
         "records_checked": len(records),
         "errors": errors,
     }
+
