@@ -474,6 +474,71 @@ input::placeholder {
 ::-webkit-scrollbar-thumb:hover {
     background: var(--acc);
 }
+
+/* System status strip */
+.status-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.5rem;
+    padding: .35rem .7rem;
+    margin: .5rem 0 .8rem;
+    background: rgba(5,20,13,.85);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--acc);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    box-shadow: inset 0 0 12px rgba(57,255,145,.035);
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    white-space: nowrap;
+}
+
+.status-label {
+    color: var(--dim);
+}
+
+.status-value {
+    color: var(--acc);
+    text-shadow: 0 0 5px rgba(57,255,145,.35);
+}
+
+.status-value.warn {
+    color: var(--warn) !important;
+}
+
+.status-value.bad {
+    color: var(--bad) !important;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--acc);
+    box-shadow: 0 0 7px var(--acc);
+}
+
+.status-dot.warn {
+    background: var(--warn);
+    box-shadow: 0 0 7px var(--warn);
+}
+
+.status-dot.bad {
+    background: var(--bad);
+    box-shadow: 0 0 7px var(--bad);
+}
+
+.status-terminal {
+    margin-left: auto;
+    color: var(--dim);
+    font-size: .9rem;
+}
 """
 st.markdown("<style>" + CSS + "</style>", unsafe_allow_html=True)
 
@@ -550,7 +615,48 @@ def badges_html(layers, layer_err):
         out.append(f'<span class="badge {cls}">{name} {txt}</span>')
     return '<div class="badges">' + "".join(out) + "</div>"
 
+def system_status_html(layers, layer_err):
+    if layer_err:
+        audit_text = "UNAVAILABLE"
+        audit_class = "bad"
+    elif layers["CHAIN"]["records_checked"] == 0:
+        audit_text = "INITIALIZING"
+        audit_class = "warn"
+    elif layers["CHAIN"]["valid"]:
+        audit_text = "VERIFIED"
+        audit_class = ""
+    else:
+        audit_text = "INTEGRITY FAILURE"
+        audit_class = "bad"
 
+    dot_class = audit_class
+
+    return f"""
+    <div class="status-strip">
+        <div class="status-item">
+            <span class="status-dot"></span>
+            <span class="status-label">FORENSIC ENGINE:</span>
+            <span class="status-value">READY</span>
+        </div>
+
+        <div class="status-item">
+            <span class="status-dot"></span>
+            <span class="status-label">EVIDENCE MODULE:</span>
+            <span class="status-value">READY</span>
+        </div>
+
+        <div class="status-item">
+            <span class="status-dot {dot_class}"></span>
+            <span class="status-label">AUDIT MONITOR:</span>
+            <span class="status-value {audit_class}">{audit_text}</span>
+        </div>
+
+        <div class="status-terminal">
+            CHAINTRUST // SECURE SESSION
+        </div>
+    </div>
+    """
+    
 def history_table(records):
     rows = ""
     for i, r in enumerate(records, start=1):
@@ -736,11 +842,22 @@ layers, layer_err = get_layers()
 
 with head:
     h1, h2 = st.columns([1, 1.7])
-    h1.markdown('<div class="brand">CHAINTRUST<span class="cur">_</span></div>'
-                '<div class="sub">tamper-evident audit chain for ML forensic verdicts</div>',
-                unsafe_allow_html=True)
-    h2.markdown(badges_html(layers, layer_err), unsafe_allow_html=True)
 
+    with h1:
+        st.markdown(
+            '<div class="brand">CHAINTRUST<span class="cur">_</span></div>'
+            '<div class="sub">tamper-evident audit chain for ML forensic verdicts</div>',
+            unsafe_allow_html=True
+        )
+
+    with h2:
+        st.markdown(
+            badges_html(layers, layer_err),
+            unsafe_allow_html=True
+        )
+
+    st.html(system_status_html(layers, layer_err))
+    
 with st.expander("AUDIT HISTORY AND LAYER DETAILS"):
     if layer_err:
         st.markdown(f'<div class="err">{esc(layer_err)}</div>', unsafe_allow_html=True)
