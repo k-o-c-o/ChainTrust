@@ -1,0 +1,58 @@
+[
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
+    "classification": "Benign",
+    "confidence": 0.6633333333333333,
+    "integrity_status": "PASS",
+    "anomaly_findings": [],
+    "trust_score": 86.53,
+    "timestamp": "2026-11-03T10:46:02.450709+00:00",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "record_hash": "8c1cc55a2b6bda991f8f5834ead9f04535c9b139706e30a7dc7be6c8db7d1772",
+    "signature": "1a08a1a93b3080f1427192ee0d002e3eb4916b7660e9373847498c4e2d593b0e095abfd4f77cc3752ac60a11faa98a5ae179060492708a5ca5d440598ceb1d03"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
+    "classification": "Spyware",
+    "confidence": 0.8933333333333333,
+    "integrity_status": "PASS",
+    "anomaly_findings": [],
+    "trust_score": 95.73,
+    "timestamp": "2026-11-03T10:46:29.599957+00:00",
+    "previous_hash": "8c1cc55a2b6bda991f8f5834ead9f04535c9b139706e30a7dc7be6c8db7d1772",
+    "record_hash": "7f82371da2f5b7f94ef408e3c55817e9e121f9d06976726f93fb8dbd682dc919",
+    "signature": "057b5b1b93c7bb4de82414f4d3648164caa6078c6940150eef826cd733fbff8d9e98c54f1f1b10bc89c8d3efbb803ed51d766c19f4ecb3b3e9f69c7a64a99105"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
+    "classification": "Ransomware",
+    "confidence": 0.5933333333333334,
+    "integrity_status": "PASS",
+    "anomaly_findings": [
+      "Low model confidence — verdict may be unreliable"
+    ],
+    "trust_score": 63.73,
+    "timestamp": "2026-11-03T10:46:41.657203+00:00",
+    "previous_hash": "7f82371da2f5b7f94ef408e3c55817e9e121f9d06976726f93fb8dbd682dc919",
+    "record_hash": "1bffd911ceaaef2997d7ef23e2ec97f49a79287683048e0fe383642d72790c2e",
+    "signature": "005e5303db0fe69a6e7afaa86097aa6a0ee06589d4d7aa20e6fdd8dfae9ec29958502f6092b383233acb620c098f5aa8a2908c22c7e65a82782f36b7c0176701"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "d72b8c5a37a92b9f1b3c7006049bae98745cbae056e57684a486450bf0e9ca8d",
+    "classification": "Trojan",
+    "confidence": 0.58,
+    "integrity_status": "PASS",
+    "anomaly_findings": [
+      "Low model confidence — verdict may be unreliable"
+    ],
+    "trust_score": 63.2,
+    "timestamp": "2026-11-03T10:46:56.213150+00:00",
+    "previous_hash": "1bffd911ceaaef2997d7ef23e2ec97f49a79287683048e0fe383642d72790c2e",
+    "record_hash": "1d7eed7255ea54c826587028f57e4f39117aa4e5db1c8862befa78413639bf54",
+    "signature": "692ae8010895b26b4c61ee8c5102ab2b54682edfedb507287c32732d223642f1fc13a182e013c9f18a6d722a545831d563578f60ac28b22d5fad2b82e6b56401"
+  }
+]

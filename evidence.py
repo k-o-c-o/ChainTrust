@@ -28,6 +28,15 @@ def calculate_sha256(file_path, chunk_size=8192):
     return sha256.hexdigest()
 
 
+def verify_evidence_bytes(data, display_name, reference_hash=None):
+    """Verify the exact uploaded bytes without creating a plaintext temp file."""
+    evidence_hash = hashlib.sha256(data).hexdigest()
+    status = ("UNVERIFIED" if not reference_hash else
+              "PASS" if evidence_hash == reference_hash.strip().lower() else "FAIL")
+    return {"file_path": display_name, "evidence_hash": evidence_hash,
+            "reference_hash": reference_hash, "integrity_status": status}
+
+
 def verify_evidence(file_path, reference_hash=None):
     """
     Calculate the evidence hash and optionally compare it
