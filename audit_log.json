@@ -82,5 +82,21 @@
     "previous_hash": "fdf48b18fa43b74300373e1ee7491fc4254b01ccd36abba1c43646acb43b32eb",
     "record_hash": "4989f64e3028e168a34c6479d905c3e39d8f93fb581f1bdc86dbae977cb85d93",
     "signature": "9f092091cc28eb43f787fca7d997af95a4ce012bf7dbe6b58f607fb3b621154d0a57d07bcc7a549465ff5bb7c77ae2aed10e68f2026bc62faec5d95d8d6efd07"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
+    "classification": "Spyware",
+    "confidence": 0.8933333333333333,
+    "integrity_status": "FAIL",
+    "anomaly_findings": [],
+    "trust_score": 0.0,
+    "case_id": "2b114e9bcaa9cbf83471b4f6a936cf47",
+    "encryption_version": 1,
+    "ciphertext_sha256": "8a6bd925dc2d26f181fa6f4fe1379262a5156308f7c7e55f4787316008caded0",
+    "timestamp": "2026-11-04T08:51:14.621127+00:00",
+    "previous_hash": "4989f64e3028e168a34c6479d905c3e39d8f93fb581f1bdc86dbae977cb85d93",
+    "record_hash": "0280468991e7bb21ec9c04abcbc58937491d0b5623308e4fdefe70257d5fc950",
+    "signature": "cec31375f7c3cb26226af99db316e5badc9d30a6b3df60dcba30c185593da5538240bd70c8a7a36b547644373db3c2042c3424a4393d225177fd0507309f5d07"
   }
 ]
