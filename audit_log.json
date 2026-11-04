@@ -76,5 +76,55 @@
     "timestamp": "2026-10-07T15:38:17.225427+00:00",
     "previous_hash": "75d748dd8870cb4bc92244507d03d43b9a3ff07f4c5ca51f016c8e0a4407eb53",
     "record_hash": "e625096a86e3b1e1073c2cd155a00c69b52d6c5a0ec10dbc22926185ba44efa9"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
+    "classification": "Ransomware",
+    "confidence": 0.5933333333333334,
+    "integrity_status": "FAIL",
+    "anomaly_findings": [
+      "Low model confidence — verdict may be unreliable"
+    ],
+    "trust_score": 0.0,
+    "timestamp": "2026-10-07T17:31:22.640077+00:00",
+    "previous_hash": "e625096a86e3b1e1073c2cd155a00c69b52d6c5a0ec10dbc22926185ba44efa9",
+    "record_hash": "aa9e9511b3e505308b54bfd7ca3ab0ee9d35ed61fcb1ff8f2f51b67e35c94494"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
+    "classification": "Benign",
+    "confidence": 0.6633333333333333,
+    "integrity_status": "FAIL",
+    "anomaly_findings": [],
+    "trust_score": 0.0,
+    "timestamp": "2026-10-07T17:32:26.321889+00:00",
+    "previous_hash": "aa9e9511b3e505308b54bfd7ca3ab0ee9d35ed61fcb1ff8f2f51b67e35c94494",
+    "record_hash": "574816d7c9c68465999d6a53449ec2022bae24fe4c01302ea29d160fd27e30ed"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
+    "classification": "Benign",
+    "confidence": 0.6633333333333333,
+    "integrity_status": "FAIL",
+    "anomaly_findings": [],
+    "trust_score": 0.0,
+    "timestamp": "2026-10-07T17:32:27.902292+00:00",
+    "previous_hash": "574816d7c9c68465999d6a53449ec2022bae24fe4c01302ea29d160fd27e30ed",
+    "record_hash": "fbeae2009e2ddcd575c08e01239e259e9829266b6b54f09d1a95e350d1146e0d"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
+    "classification": "Benign",
+    "confidence": 0.6633333333333333,
+    "integrity_status": "PASS",
+    "anomaly_findings": [],
+    "trust_score": 86.53,
+    "timestamp": "2026-10-07T17:33:26.716261+00:00",
+    "previous_hash": "fbeae2009e2ddcd575c08e01239e259e9829266b6b54f09d1a95e350d1146e0d",
+    "record_hash": "f928c7d55f52990b0388e50c4e1259e5275c932a926dfc95b49638709c5296c4"
   }
 ]
