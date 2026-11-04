@@ -98,5 +98,55 @@
     "previous_hash": "4989f64e3028e168a34c6479d905c3e39d8f93fb581f1bdc86dbae977cb85d93",
     "record_hash": "0280468991e7bb21ec9c04abcbc58937491d0b5623308e4fdefe70257d5fc950",
     "signature": "cec31375f7c3cb26226af99db316e5badc9d30a6b3df60dcba30c185593da5538240bd70c8a7a36b547644373db3c2042c3424a4393d225177fd0507309f5d07"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
+    "classification": "Benign",
+    "confidence": 0.6633333333333333,
+    "integrity_status": "FAIL",
+    "anomaly_findings": [],
+    "trust_score": 0.0,
+    "case_id": "d8af8f712cfa5f0d7910312634fe27c9",
+    "encryption_version": 1,
+    "ciphertext_sha256": "758f5b76301fb12ee1b0719880c904ce59e52f26c99524f75947bfcb4f5ff4da",
+    "timestamp": "2026-11-04T08:57:06.216137+00:00",
+    "previous_hash": "0280468991e7bb21ec9c04abcbc58937491d0b5623308e4fdefe70257d5fc950",
+    "record_hash": "d82f9e3988d4e54730f2ef5d7689308d3446c27efb48cf1a7340bea19e61065f",
+    "signature": "40e71ae96e095a1f49603dbdc09c9386139974596e2348984c09173c22e8db5bd2c4ec273619348f521a48ab28c0795977107d835a4b10d861147afdb5c3310b"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
+    "classification": "Benign",
+    "confidence": 0.6633333333333333,
+    "integrity_status": "PASS",
+    "anomaly_findings": [],
+    "trust_score": 86.53,
+    "case_id": "03b73e65915565a437c7354fb2c82411",
+    "encryption_version": 1,
+    "ciphertext_sha256": "f23a15a04372c815480395c63389a387fd117c0cb333648fcfc064ade3ebd7c5",
+    "timestamp": "2026-11-04T09:01:30.374691+00:00",
+    "previous_hash": "d82f9e3988d4e54730f2ef5d7689308d3446c27efb48cf1a7340bea19e61065f",
+    "record_hash": "ae6cfb6202d1ce5f9327d63343cd59f6eb04b85f4e7ba1149096136b953f733e",
+    "signature": "ab509721e7e42fb30077f45a93c5cda4983a1d203377434aa872e8e3995608a3ed29f95faa2796ba0e4b3098aa870728e2906a79599171ed29a047dad74c6700"
+  },
+  {
+    "evidence_id": "test_evidence.txt",
+    "evidence_hash": "2974f3baf70b9e188792e2e2a97cbaa5fea51fc3b771ba09d66e7c1aee19dad3",
+    "classification": "Ransomware",
+    "confidence": 0.5933333333333334,
+    "integrity_status": "PASS",
+    "anomaly_findings": [
+      "Low model confidence: type prediction may be unreliable"
+    ],
+    "trust_score": 83.73,
+    "case_id": "b30d0fb7e5c8de43d239a25b1ca62a8c",
+    "encryption_version": 1,
+    "ciphertext_sha256": "e7218867325e2dfbe0662f5fdf85256beea658240bc4faa9c695a949a15d8d43",
+    "timestamp": "2026-11-04T09:01:40.258862+00:00",
+    "previous_hash": "ae6cfb6202d1ce5f9327d63343cd59f6eb04b85f4e7ba1149096136b953f733e",
+    "record_hash": "50cde9261e4f40244967187bde2d55c602f0b0e04e0ea7c376ecd911bc34704f",
+    "signature": "22192c6c3159610bd58551824774b086d758ce4ec67b01841393f8c50e5d7e26a3b8af329548b80795f6e500135b17084ecb13a1b551736381b756cafc963201"
   }
 ]

@@ -740,10 +740,7 @@ left, right = st.columns([1, 2.4])
 with left:
     sec("1 // evidence file")
     evidence_file = st.file_uploader("evidence", key="ev", label_visibility="collapsed")
-    if evidence_file is not None:
-        up_hash = hashlib.sha256(evidence_file.getvalue()).hexdigest()
-        st.markdown(hbox(f"upload sha-256 / {fmt_bytes(evidence_file.size)}", up_hash),
-                    unsafe_allow_html=True)
+    
 
     sec("2 // feature vector (json)")
     feature_file = st.file_uploader("features", type=["json"], key="ft",
